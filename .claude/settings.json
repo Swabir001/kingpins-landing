@@ -1,9 +1,0 @@
-{
-  "permissions": {
-    "allow": [
-      "Bash(npm install:*)",
-      "Bash(ffprobe -v quiet -select_streams v:0 -show_entries stream=width,height,display_aspect_ratio -of csv=p=0 /Users/swabir/Documents/MyVsCodeFiles/Kingpins/media/video2.mov)",
-      "Bash(mdls -name kMDItemPixelWidth -name kMDItemPixelHeight /Users/swabir/Documents/MyVsCodeFiles/Kingpins/media/video2.mov)"
-    ]
-  }
-}
