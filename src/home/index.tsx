@@ -15,10 +15,14 @@ import { VideoFeature } from './components/VideoFeature'
 import { BookingBand } from './components/BookingBand'
 import { Footer } from './components/Footer'
 
-type Props = Partial<typeof args>
+type Clock = 'live' | 'open' | 'closed'
 
-export default function Home(props: Props) {
-  const { intro, clock } = { ...args, ...props }
+interface Props {
+  intro?: boolean
+  clock?: Clock
+}
+
+export default function Home({ intro = false, clock = 'live' }: Props) {
   const scrollRef = useRef<HTMLDivElement>(null)
 
   return (
@@ -31,7 +35,7 @@ export default function Home(props: Props) {
           {intro && <Intro />}
           <Nav />
           <main>
-            <Hero clock={clock as Clock} />
+            <Hero clock={clock} />
             <TextTicker />
             <Statement />
             <FloorRow />
@@ -46,16 +50,4 @@ export default function Home(props: Props) {
       </ScrollContext.Provider>
     </MotionConfig>
   )
-}
-
-type Clock = 'live' | 'open' | 'closed'
-
-export const args = {
-  intro: false,
-  clock: 'live',
-}
-
-export const argTypes = {
-  intro: { control: 'boolean' },
-  clock: { control: 'radio', options: ['live', 'open', 'closed'] },
 }
